@@ -94,8 +94,10 @@ def _complete(model: str, prompt: str, max_tokens: int | None) -> tuple[str, flo
     else:
         try:
             cost = float(litellm.completion_cost(completion_response=resp))
-        except Exception:
-            cost = 0.0  # price unknown to LiteLLM: report 0 rather than crash
+        except Exception:  # noqa: BLE001
+            # LiteLLM raises a plain Exception when it has no price for a model:
+            # report $0 rather than crash the request.
+            cost = 0.0
     return text, cost
 
 
