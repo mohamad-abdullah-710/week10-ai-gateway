@@ -1,0 +1,15 @@
+# Secrets — API keys come from environment variables, never from files in git
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Raw measurement dumps (summaries go in writeup.md)
+*.log
