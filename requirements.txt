@@ -1,1 +1,2 @@
-litellm
+# Pinned: the exact version tested here (lesson from Week 5: unpinned libraries can break).
+litellm==1.112.2
